@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Your Safari - Yala Safari Cab</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/pages.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <header class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <img src="../images/logo.png" alt="Yala Safari Cab Logo" class="logo-img">
+            </div>
+            <nav class="nav-menu">
+                <a href="../index.html" class="nav-link"><i class="fas fa-home"></i> Home</a>
+                <a href="about.html" class="nav-link"><i class="fas fa-info-circle"></i> About</a>
+                <a href="booking.html" class="nav-link active"><i class="fas fa-calendar-alt"></i> Booking</a>
+                <a href="contact.html" class="nav-link"><i class="fas fa-envelope"></i> Contact</a>
+                <a href="feedback.html" class="nav-link"><i class="fas fa-star"></i> Feedback</a>
+            </nav>
+            <div class="nav-right">
+                <div class="search-container">
+                    <input type="text" placeholder="Search destinations..." class="search-bar">
+                    <i class="fas fa-search search-icon"></i>
+                </div>
+                <div class="profile-icon">
+                    <i class="fas fa-user"></i>
+                </div>
+            </div>
+            <div class="mobile-menu-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-hero">
+        <div class="page-hero-bg"></div>
+        <div class="page-hero-content">
+            <div class="container">
+                <h1 class="page-title animate-slide-up">Book Your Safari Adventure</h1>
+                <p class="page-subtitle animate-slide-up delay-1">Choose your perfect vehicle and explore the wild beauty of Yala National Park</p>
+                <div class="breadcrumb animate-slide-up delay-2">
+                    <a href="index.html"><i class="fas fa-home"></i> Home</a>
+                    <span><i class="fas fa-chevron-right"></i></span>
+                    <span>Booking</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Form Section -->
+    <section class="booking-section">
+        <div class="container">
+            <div class="booking-grid">
+                <!-- Booking Form -->
+                <div class="booking-form-container animate-fade-in delay-3">
+                    <h2><i class="fas fa-calendar-check"></i> Book Your Vehicle</h2>
+                    <form class="booking-form" id="bookingForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="vehicleType">
+                                    <i class="fas fa-car"></i> Vehicle Type
+                                </label>
+                                <select id="vehicleType" required>
+                                    <option value="">Select Vehicle Type</option>
+                                    <option value="cab">Cab Ride</option>
+                                    <option value="jeep">Safari Jeep</option>
+                                    <option value="van">Van</option>
+                                    <option value="bus">Bus</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="passengers">
+                                    <i class="fas fa-users"></i> Passengers
+                                </label>
+                                <select id="passengers" required>
+                                    <option value="">Number of Passengers</option>
+                                    <option value="1">1 Person</option>
+                                    <option value="2">2 People</option>
+                                    <option value="3">3 People</option>
+                                    <option value="4">4 People</option>
+                                    <option value="5">5 People</option>
+                                    <option value="6+">6+ People</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="pickupDate">
+                                    <i class="fas fa-calendar"></i> Pickup Date
+                                </label>
+                                <input type="date" id="pickupDate" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="pickupTime">
+                                    <i class="fas fa-clock"></i> Pickup Time
+                                </label>
+                                <input type="time" id="pickupTime" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="pickupLocation">
+                                <i class="fas fa-map-marker-alt"></i> Pickup Location
+                            </label>
+                            <input type="text" id="pickupLocation" placeholder="Enter pickup address or location" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="destination">
+                                <i class="fas fa-flag-checkered"></i> Destination
+                            </label>
+                            <select id="destination" required>
+                                <option value="">Select Destination</option>
+                                <option value="yala-main">Yala National Park - Main Entrance</option>
+                                <option value="yala-palatupana">Yala National Park - Palatupana Gate</option>
+                                <option value="kataragama">Kataragama Temple</option>
+                                <option value="tissamaharama">Tissamaharama</option>
+                                <option value="custom">Custom Destination</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group" id="customDestination" style="display: none;">
+                            <label for="customDest">
+                                <i class="fas fa-location-arrow"></i> Custom Destination
+                            </label>
+                            <input type="text" id="customDest" placeholder="Enter your custom destination">
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="contactName">
+                                    <i class="fas fa-user"></i> Contact Name
+                                </label>
+                                <input type="text" id="contactName" placeholder="Your full name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="contactPhone">
+                                    <i class="fas fa-phone"></i> Phone Number
+                                </label>
+                                <input type="tel" id="contactPhone" placeholder="+94 77 123 4567" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="contactEmail">
+                                <i class="fas fa-envelope"></i> Email Address
+                            </label>
+                            <input type="email" id="contactEmail" placeholder="your.email@example.com" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="specialRequests">
+                                <i class="fas fa-comment"></i> Special Requests
+                            </label>
+                            <textarea id="specialRequests" rows="3" placeholder="Any special requirements or requests..."></textarea>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" class="btn-secondary" onclick="resetForm()">
+                                <i class="fas fa-undo"></i> Reset Form
+                            </button>
+                            <button type="submit" class="btn-primary">
+                                <i class="fas fa-paper-plane"></i> Book Now
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Booking Summary -->
+                <div class="booking-summary animate-fade-in delay-4">
+                    <h3><i class="fas fa-receipt"></i> Booking Summary</h3>
+                    <div class="summary-item">
+                        <span class="label">Vehicle Type:</span>
+                        <span class="value" id="summaryVehicle">Not selected</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="label">Passengers:</span>
+                        <span class="value" id="summaryPassengers">Not selected</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="label">Date & Time:</span>
+                        <span class="value" id="summaryDateTime">Not selected</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="label">Pickup Location:</span>
+                        <span class="value" id="summaryPickup">Not entered</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="label">Destination:</span>
+                        <span class="value" id="summaryDestination">Not selected</span>
+                    </div>
+                    <div class="summary-total">
+                        <span class="label">Estimated Price:</span>
+                        <span class="price" id="summaryPrice">LKR 0</span>
+                    </div>
+                    
+                    <div class="price-note">
+                        <i class="fas fa-info-circle"></i>
+                        <small>Final price may vary based on distance and additional services</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vehicle Gallery -->
+    <section class="vehicle-gallery">
+        <div class="container">
+            <h2 class="section-title animate-fade-in">Our Fleet</h2>
+            <p class="section-subtitle animate-fade-in delay-1">Choose from our premium collection of safari vehicles</p>
+            
+            <div class="vehicle-grid">
+                <div class="vehicle-card animate-scale-up delay-2">
+                    <div class="vehicle-image">
+                        <img src="https://images.unsplash.com/photo-1549317336-206569e8475c?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Comfortable Cab">
+                        <div class="vehicle-overlay">
+                            <span class="vehicle-price">From LKR 3,000</span>
+                        </div>
+                    </div>
+                    <div class="vehicle-info">
+                        <h3><i class="fas fa-car"></i> Comfortable Cab</h3>
+                        <p>Air-conditioned sedan perfect for city transfers and short trips</p>
+                        <ul class="vehicle-features">
+                            <li><i class="fas fa-users"></i> 1-4 passengers</li>
+                            <li><i class="fas fa-snowflake"></i> Air conditioning</li>
+                            <li><i class="fas fa-shield-alt"></i> Insurance included</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="vehicle-card animate-scale-up delay-3">
+                    <div class="vehicle-image">
+                        <img src="https://images.unsplash.com/photo-1551632811-561732d1e306?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Safari Jeep">
+                        <div class="vehicle-overlay">
+                            <span class="vehicle-price">From LKR 8,000</span>
+                        </div>
+                    </div>
+                    <div class="vehicle-info">
+                        <h3><i class="fas fa-truck-pickup"></i> Safari Jeep</h3>
+                        <p>Open-top 4WD jeep designed for the ultimate safari experience</p>
+                        <ul class="vehicle-features">
+                            <li><i class="fas fa-users"></i> 4-6 passengers</li>
+                            <li><i class="fas fa-camera"></i> Photography friendly</li>
+                            <li><i class="fas fa-mountain"></i> All-terrain capability</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="vehicle-card animate-scale-up delay-4">
+                    <div class="vehicle-image">
+                        <img src="https://images.unsplash.com/photo-1580500550469-6c3e8f3dba9b?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Family Van">
+                        <div class="vehicle-overlay">
+                            <span class="vehicle-price">From LKR 12,000</span>
+                        </div>
+                    </div>
+                    <div class="vehicle-info">
+                        <h3><i class="fas fa-van-shuttle"></i> Family Van</h3>
+                        <p>Spacious van perfect for families and group adventures</p>
+                        <ul class="vehicle-features">
+                            <li><i class="fas fa-users"></i> 6-8 passengers</li>
+                            <li><i class="fas fa-suitcase"></i> Extra luggage space</li>
+                            <li><i class="fas fa-wifi"></i> WiFi available</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="vehicle-card animate-scale-up delay-5">
+                    <div class="vehicle-image">
+                        <img src="https://images.unsplash.com/photo-1564760055775-d63b17a55c44?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Tour Bus">
+                        <div class="vehicle-overlay">
+                            <span class="vehicle-price">From LKR 25,000</span>
+                        </div>
+                    </div>
+                    <div class="vehicle-info">
+                        <h3><i class="fas fa-bus"></i> Tour Bus</h3>
+                        <p>Large capacity bus ideal for group tours and corporate trips</p>
+                        <ul class="vehicle-features">
+                            <li><i class="fas fa-users"></i> 20+ passengers</li>
+                            <li><i class="fas fa-tv"></i> Entertainment system</li>
+                            <li><i class="fas fa-coffee"></i> Refreshment area</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <img src="images/logo.png" alt="Yala Safari Cab Logo" class="footer-logo-img">
+                        <span>Yala Safari Cab</span>
+                    </div>
+                    <p>Your trusted partner for unforgettable safari adventures in Yala National Park.</p>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="booking.html">Booking</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="feedback.html">Feedback</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Services</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Cab Rides</a></li>
+                        <li><a href="#">Safari Jeeps</a></li>
+                        <li><a href="#">Group Vans</a></li>
+                        <li><a href="#">Tour Buses</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <span>+94 77 123 4567</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>info@yalasafaricab.com</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Tissamaharama, Hambantota, Sri Lanka</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 Yala Safari Cab. All rights reserved. | Privacy Policy | Terms of Service</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- AI Chatbot -->
+    <div class="chatbot-toggle">
+        <i class="fas fa-comments"></i>
+        <div class="chat-notification">1</div>
+    </div>
+
+    <div class="chatbot-container">
+        <div class="chatbot-header">
+            <div class="chatbot-avatar">
+                <i class="fas fa-paw"></i>
+            </div>
+            <div class="chatbot-title">
+                <h4>Yala Safari Assistant</h4>
+                <div class="chatbot-status">Online • Ready to help</div>
+            </div>
+            <button class="chatbot-close">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <div class="chatbot-messages">
+            <!-- Messages will be added here dynamically -->
+        </div>
+        
+        <div class="chatbot-suggestions">
+            <button class="suggestion-btn">Safari Packages</button>
+            <button class="suggestion-btn">Best Time to Visit</button>
+            <button class="suggestion-btn">Make Booking</button>
+            <button class="suggestion-btn">Wildlife Info</button>
+        </div>
+        
+        <div class="chatbot-input">
+            <input type="text" placeholder="Type your message...">
+            <button class="chatbot-send">
+                <i class="fas fa-paper-plane"></i>
+            </button>
+        </div>
+    </div>
+
+    <script src="../js/pages.js"></script>
+    <script src="../js/booking.js"></script>
+    <script src="../js/chatbot.js"></script>
+</body>
+</html>

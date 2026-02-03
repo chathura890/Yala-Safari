@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yala Safari Cab - Demo with Placeholder Images</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <header class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <img src="images/logo.png" alt="Yala Safari Cab Logo" class="logo-img">
+            </div>
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-link active"><i class="fas fa-home"></i> Home</a>
+                <a href="html/about.html" class="nav-link"><i class="fas fa-info-circle"></i> About</a>
+                <a href="html/booking.html" class="nav-link"><i class="fas fa-calendar-alt"></i> Booking</a>
+                <a href="html/contact.html" class="nav-link"><i class="fas fa-envelope"></i> Contact</a>
+                <a href="html/feedback.html" class="nav-link"><i class="fas fa-star"></i> Feedback</a>
+            </nav>
+            <div class="nav-right">
+                <div class="search-container">
+                    <input type="text" placeholder="Search destinations..." class="search-bar">
+                    <i class="fas fa-search search-icon"></i>
+                </div>
+                <div class="profile-icon">
+                    <i class="fas fa-user"></i>
+                </div>
+            </div>
+            <div class="mobile-menu-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="slideshow-container">
+            <div class="slide active">
+                <img src="https://images.unsplash.com/photo-1516426122078-c23e76319801?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" alt="Safari Adventure">
+                <div class="slide-overlay">
+                    <h1>Book Your Safari Ride</h1>
+                    <p>Experience the wild beauty of Yala National Park</p>
+                </div>
+            </div>
+            <div class="slide">
+                <img src="https://images.unsplash.com/photo-1549317336-206569e8475c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" alt="Comfortable Cab">
+                <div class="slide-overlay">
+                    <h1>Explore Yala with Comfort</h1>
+                    <p>Professional drivers, safe journeys, unforgettable memories</p>
+                </div>
+            </div>
+            <div class="slide">
+                <img src="https://images.unsplash.com/photo-1551632811-561732d1e306?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" alt="Safari Jeep">
+                <div class="slide-overlay">
+                    <h1>Adventure Awaits You</h1>
+                    <p>Book your safari jeep for the ultimate wildlife experience</p>
+                </div>
+            </div>
+            <div class="slide">
+                <img src="https://images.unsplash.com/photo-1564760055775-d63b17a55c44?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" alt="Group Safari">
+                <div class="slide-overlay">
+                    <h1>Group Safari Adventures</h1>
+                    <p>Perfect for families and groups - spacious vans available</p>
+                </div>
+            </div>
+            <div class="slide">
+                <img src="https://images.unsplash.com/photo-1580500550469-6c3e8f3dba9b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" alt="Luxury Transport">
+                <div class="slide-overlay">
+                    <h1>Luxury Safari Transport</h1>
+                    <p>Travel in style with our premium vehicle fleet</p>
+                </div>
+            </div>
+            <div class="slide">
+                <img src="https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" alt="24/7 Service">
+                <div class="slide-overlay">
+                    <h1>Available 24/7</h1>
+                    <p>Book anytime, anywhere - we're always ready to serve</p>
+                </div>
+            </div>
+            
+            <!-- Navigation arrows -->
+            <button class="slide-nav prev" onclick="changeSlide(-1)">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <button class="slide-nav next" onclick="changeSlide(1)">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+            
+            <!-- Slide indicators -->
+            <div class="slide-indicators">
+                <span class="indicator active" onclick="currentSlide(1)"></span>
+                <span class="indicator" onclick="currentSlide(2)"></span>
+                <span class="indicator" onclick="currentSlide(3)"></span>
+                <span class="indicator" onclick="currentSlide(4)"></span>
+                <span class="indicator" onclick="currentSlide(5)"></span>
+                <span class="indicator" onclick="currentSlide(6)"></span>
+            </div>
+        </div>
+        
+        <div class="hero-content">
+            <h1>Your Gateway to Yala Safari Adventures</h1>
+            <p>Book premium cabs, safari jeeps, and group vehicles for the ultimate Yala National Park experience</p>
+            <button class="cta-button">
+                <i class="fas fa-calendar-alt"></i>
+                Book Now
+            </button>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="booking">
+        <div class="container">
+            <h2>Our Services</h2>
+            <p class="section-subtitle">Choose the perfect vehicle for your safari adventure</p>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-car"></i>
+                    </div>
+                    <h3>Cab Rides</h3>
+                    <p>Comfortable and affordable transportation to and from Yala National Park with experienced local drivers.</p>
+                    <button class="service-btn">Book Cab</button>
+                </div>
+                
+                <div class="service-card featured">
+                    <div class="service-icon">
+                        <i class="fas fa-truck-pickup"></i>
+                    </div>
+                    <h3>Safari Jeeps</h3>
+                    <p>Specially equipped 4WD jeeps perfect for wildlife viewing and photography during your safari adventure.</p>
+                    <button class="service-btn">Book Jeep</button>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-van-shuttle"></i>
+                    </div>
+                    <h3>Vans</h3>
+                    <p>Spacious vans ideal for families and small groups, offering comfort and ample space for luggage.</p>
+                    <button class="service-btn">Book Van</button>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-bus"></i>
+                    </div>
+                    <h3>Buses</h3>
+                    <p>Large capacity buses perfect for group tours, school trips, and corporate safari expeditions.</p>
+                    <button class="service-btn">Book Bus</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Special Features Section -->
+    <section class="special-features">
+        <div class="container">
+            <h2>Book From Anywhere, Anytime</h2>
+            <p class="section-subtitle">Experience the convenience of modern safari booking</p>
+            
+            <div class="features-content">
+                <div class="feature-text">
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <div class="feature-info">
+                            <h3>Mobile Booking</h3>
+                            <p>Book your safari adventure from anywhere using your smartphone or tablet.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="feature-info">
+                            <h3>Real-Time Tracking</h3>
+                            <p>Track your vehicle's location in real-time and know exactly when it will arrive.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="feature-info">
+                            <h3>24/7 Availability</h3>
+                            <p>Our booking system is available round the clock for your convenience.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="map-illustration">
+                    <div class="map-container">
+                        <div class="map-background"></div>
+                        <div class="vehicle-marker vehicle-1">
+                            <i class="fas fa-car"></i>
+                        </div>
+                        <div class="vehicle-marker vehicle-2">
+                            <i class="fas fa-truck-pickup"></i>
+                        </div>
+                        <div class="vehicle-marker vehicle-3">
+                            <i class="fas fa-van-shuttle"></i>
+                        </div>
+                        <div class="route-line"></div>
+                        <div class="location-pin">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Additional Features Section -->
+    <section class="additional-features">
+        <div class="container">
+            <h2>Why Choose Yala Safari Cab?</h2>
+            <p class="section-subtitle">Experience premium service with every booking</p>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-credit-card"></i>
+                    </div>
+                    <h3>Easy Online Payments</h3>
+                    <p>Secure and convenient payment options including credit cards, mobile payments, and digital wallets.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3>24/7 Support</h3>
+                    <p>Round-the-clock customer support to assist you before, during, and after your safari journey.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <h3>Experienced Drivers</h3>
+                    <p>Professional, licensed drivers with extensive knowledge of Yala National Park and local wildlife.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Safety First</h3>
+                    <p>All vehicles are regularly maintained and equipped with safety features for your peace of mind.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <!-- Single Row: Logo + All Four Sections -->
+                <div class="footer-main-row">
+                    <div class="footer-logo-section">
+                        <div class="footer-logo">
+                            <img src="images/logo.png" alt="Yala Safari Cab Logo" class="footer-logo-img">
+                        </div>
+                    </div>
+                    
+                    <div class="footer-all-sections">
+                        <div class="footer-section">
+                            <h3>About Us</h3>
+                            <p>Your trusted partner for unforgettable safari adventures in Yala National Park.</p>
+                            <div class="social-icons">
+                                <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                                <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                                <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                                <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+                            </div>
+                        </div>
+                        
+                        <div class="footer-section">
+                            <h3>Quick Links</h3>
+                            <ul class="footer-links">
+                                <li><a href="#home">Home</a></li>
+                                <li><a href="#booking">Booking</a></li>
+                                <li><a href="#about">About Us</a></li>
+                                <li><a href="#contact">Contact</a></li>
+                                <li><a href="#feedback">Feedback</a></li>
+                            </ul>
+                        </div>
+                        
+                        <div class="footer-section">
+                            <h3>Services</h3>
+                            <ul class="footer-links">
+                                <li><a href="#">Cab Rides</a></li>
+                                <li><a href="#">Safari Jeeps</a></li>
+                                <li><a href="#">Group Vans</a></li>
+                                <li><a href="#">Tour Buses</a></li>
+                            </ul>
+                        </div>
+                        
+                        <div class="footer-section">
+                            <h3>Contact Info</h3>
+                            <div class="contact-info">
+                                <div class="contact-item">
+                                    <i class="fas fa-phone"></i>
+                                    <span>+94 77 123 4567</span>
+                                </div>
+                                <div class="contact-item">
+                                    <i class="fas fa-envelope"></i>
+                                    <span>info@yalasafaricab.com</span>
+                                </div>
+                                <div class="contact-item">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <span>Tissamaharama, Hambantota, Sri Lanka</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 Yala Safari Cab. All rights reserved. | Privacy Policy | Terms of Service</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- AI Chatbot -->
+    <div class="chatbot-toggle">
+        <i class="fas fa-comments"></i>
+        <div class="chat-notification">1</div>
+    </div>
+
+    <div class="chatbot-container">
+        <div class="chatbot-header">
+            <div class="chatbot-avatar">
+                <i class="fas fa-paw"></i>
+            </div>
+            <div class="chatbot-title">
+                <h4>Yala Safari Assistant</h4>
+                <div class="chatbot-status">Online • Ready to help</div>
+            </div>
+            <button class="chatbot-close">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <div class="chatbot-messages">
+            <!-- Messages will be added here dynamically -->
+        </div>
+        
+        <div class="chatbot-suggestions">
+            <button class="suggestion-btn">Safari Packages</button>
+            <button class="suggestion-btn">Best Time to Visit</button>
+            <button class="suggestion-btn">Make Booking</button>
+            <button class="suggestion-btn">Wildlife Info</button>
+        </div>
+        
+        <div class="chatbot-input">
+            <input type="text" placeholder="Type your message...">
+            <button class="chatbot-send">
+                <i class="fas fa-paper-plane"></i>
+            </button>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+    <script src="js/chatbot.js"></script>
+</body>
+</html>

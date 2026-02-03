@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Yala Safari Cab</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/pages.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <header class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <img src="../images/logo.png" alt="Yala Safari Cab Logo" class="logo-img">
+            </div>
+            <nav class="nav-menu">
+                <a href="../index.html" class="nav-link"><i class="fas fa-home"></i> Home</a>
+                <a href="about.html" class="nav-link"><i class="fas fa-info-circle"></i> About</a>
+                <a href="booking.html" class="nav-link"><i class="fas fa-calendar-alt"></i> Booking</a>
+                <a href="contact.html" class="nav-link active"><i class="fas fa-envelope"></i> Contact</a>
+                <a href="feedback.html" class="nav-link"><i class="fas fa-star"></i> Feedback</a>
+            </nav>
+            <div class="nav-right">
+                <div class="search-container">
+                    <input type="text" placeholder="Search destinations..." class="search-bar">
+                    <i class="fas fa-search search-icon"></i>
+                </div>
+                <div class="profile-icon">
+                    <i class="fas fa-user"></i>
+                </div>
+            </div>
+            <div class="mobile-menu-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-hero">
+        <div class="page-hero-bg contact-bg"></div>
+        <div class="page-hero-content">
+            <div class="container">
+                <h1 class="page-title animate-slide-up">Contact Us</h1>
+                <p class="page-subtitle animate-slide-up delay-1">Get in touch with our safari experts for personalized assistance</p>
+                <div class="breadcrumb animate-slide-up delay-2">
+                    <a href="index.html"><i class="fas fa-home"></i> Home</a>
+                    <span><i class="fas fa-chevron-right"></i></span>
+                    <span>Contact</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Info Cards -->
+    <section class="contact-cards">
+        <div class="container">
+            <div class="contact-cards-grid">
+                <div class="contact-card animate-slide-up delay-1">
+                    <div class="contact-card-icon">
+                        <i class="fas fa-phone-alt"></i>
+                    </div>
+                    <h3>Call Us</h3>
+                    <p>Speak directly with our safari experts</p>
+                    <div class="contact-details">
+                        <a href="tel:+94771234567">+94 77 123 4567</a>
+                        <a href="tel:+94471234567">+94 47 123 4567</a>
+                    </div>
+                    <small>Available 24/7 for emergencies</small>
+                </div>
+
+                <div class="contact-card animate-slide-up delay-2">
+                    <div class="contact-card-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <h3>Email Us</h3>
+                    <p>Send us your questions and booking requests</p>
+                    <div class="contact-details">
+                        <a href="mailto:info@yalasafaricab.com">info@yalasafaricab.com</a>
+                        <a href="mailto:bookings@yalasafaricab.com">bookings@yalasafaricab.com</a>
+                    </div>
+                    <small>Response within 2 hours</small>
+                </div>
+
+                <div class="contact-card animate-slide-up delay-3">
+                    <div class="contact-card-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <h3>Visit Us</h3>
+                    <p>Our office is conveniently located near Yala</p>
+                    <div class="contact-details">
+                        <span>Main Street, Tissamaharama</span>
+                        <span>Hambantota District, Sri Lanka</span>
+                    </div>
+                    <small>Open daily 6:00 AM - 8:00 PM</small>
+                </div>
+
+                <div class="contact-card animate-slide-up delay-4">
+                    <div class="contact-card-icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <h3>Live Chat</h3>
+                    <p>Chat with our team in real-time</p>
+                    <div class="contact-details">
+                        <button class="chat-button" onclick="openLiveChat()">
+                            <i class="fas fa-comment-dots"></i> Start Chat
+                        </button>
+                    </div>
+                    <small>Available during business hours</small>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form & Map Section -->
+    <section class="contact-main">
+        <div class="container">
+            <div class="contact-grid">
+                <!-- Contact Form -->
+                <div class="contact-form-container animate-slide-left">
+                    <h2><i class="fas fa-paper-plane"></i> Send Us a Message</h2>
+                    <p>Fill out the form below and we'll get back to you as soon as possible</p>
+                    
+                    <form class="contact-form" id="contactForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="firstName">
+                                    <i class="fas fa-user"></i> First Name
+                                </label>
+                                <input type="text" id="firstName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="lastName">
+                                    <i class="fas fa-user"></i> Last Name
+                                </label>
+                                <input type="text" id="lastName" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="email">
+                                    <i class="fas fa-envelope"></i> Email Address
+                                </label>
+                                <input type="email" id="email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">
+                                    <i class="fas fa-phone"></i> Phone Number
+                                </label>
+                                <input type="tel" id="phone" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="subject">
+                                <i class="fas fa-tag"></i> Subject
+                            </label>
+                            <select id="subject" required>
+                                <option value="">Select a subject</option>
+                                <option value="booking">Booking Inquiry</option>
+                                <option value="general">General Information</option>
+                                <option value="support">Customer Support</option>
+                                <option value="feedback">Feedback</option>
+                                <option value="partnership">Partnership</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message">
+                                <i class="fas fa-comment"></i> Your Message
+                            </label>
+                            <textarea id="message" rows="5" placeholder="Tell us about your safari plans or any questions you have..." required></textarea>
+                        </div>
+
+                        <div class="form-checkbox">
+                            <input type="checkbox" id="newsletter" checked>
+                            <label for="newsletter">
+                                <i class="fas fa-bell"></i> Subscribe to our newsletter for safari tips and special offers
+                            </label>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="reset" class="btn-secondary">
+                                <i class="fas fa-undo"></i> Clear Form
+                            </button>
+                            <button type="submit" class="btn-primary">
+                                <i class="fas fa-paper-plane"></i> Send Message
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Map & Info -->
+                <div class="contact-info-container animate-slide-right">
+                    <div class="map-container">
+                        <div class="map-placeholder">
+                            <i class="fas fa-map-marked-alt"></i>
+                            <h3>Find Us on the Map</h3>
+                            <p>Located in the heart of Tissamaharama, just minutes from Yala National Park</p>
+                            <button class="map-button" onclick="openMap()">
+                                <i class="fas fa-directions"></i> Get Directions
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="contact-info-details">
+                        <h3><i class="fas fa-info-circle"></i> Additional Information</h3>
+                        
+                        <div class="info-item">
+                            <div class="info-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="info-content">
+                                <h4>Business Hours</h4>
+                                <p>Monday - Sunday: 6:00 AM - 8:00 PM</p>
+                                <p>Emergency Support: 24/7</p>
+                            </div>
+                        </div>
+
+                        <div class="info-item">
+                            <div class="info-icon">
+                                <i class="fas fa-language"></i>
+                            </div>
+                            <div class="info-content">
+                                <h4>Languages Spoken</h4>
+                                <p>Sinhala, Tamil, English</p>
+                                <p>German, French (on request)</p>
+                            </div>
+                        </div>
+
+                        <div class="info-item">
+                            <div class="info-icon">
+                                <i class="fas fa-credit-card"></i>
+                            </div>
+                            <div class="info-content">
+                                <h4>Payment Methods</h4>
+                                <p>Cash, Credit Cards, Bank Transfer</p>
+                                <p>Online Payment Gateway</p>
+                            </div>
+                        </div>
+
+                        <div class="info-item">
+                            <div class="info-icon">
+                                <i class="fas fa-route"></i>
+                            </div>
+                            <div class="info-content">
+                                <h4>Service Areas</h4>
+                                <p>Yala National Park, Kataragama</p>
+                                <p>Tissamaharama, Hambantota Region</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section">
+        <div class="container">
+            <h2 class="section-title animate-fade-in">Frequently Asked Questions</h2>
+            <p class="section-subtitle animate-fade-in delay-1">Quick answers to common questions about our safari services</p>
+            
+            <div class="faq-grid">
+                <div class="faq-item animate-slide-up delay-2">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <h4><i class="fas fa-question-circle"></i> What time should I book for the best wildlife viewing?</h4>
+                        <i class="fas fa-chevron-down faq-arrow"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Early morning (6:00-9:00 AM) and late afternoon (3:00-6:00 PM) are the best times for wildlife viewing when animals are most active. We recommend booking the morning safari for the highest chance of leopard sightings.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item animate-slide-up delay-3">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <h4><i class="fas fa-question-circle"></i> How far in advance should I book?</h4>
+                        <i class="fas fa-chevron-down faq-arrow"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>We recommend booking at least 2-3 days in advance, especially during peak season (December-April). For same-day bookings, please call us directly to check availability.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item animate-slide-up delay-4">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <h4><i class="fas fa-question-circle"></i> What should I bring for the safari?</h4>
+                        <i class="fas fa-chevron-down faq-arrow"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Bring a hat, sunscreen, comfortable clothing, binoculars, camera with extra batteries, and water. We provide complimentary bottled water and can arrange packed lunches for full-day trips.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item animate-slide-up delay-5">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <h4><i class="fas fa-question-circle"></i> Do you provide transportation from Colombo?</h4>
+                        <i class="fas fa-chevron-down faq-arrow"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes, we offer pickup services from Colombo, Galle, and other major cities. This service requires advance booking and additional charges apply based on distance.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item animate-slide-up delay-6">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <h4><i class="fas fa-question-circle"></i> Is it safe for children and elderly passengers?</h4>
+                        <i class="fas fa-chevron-down faq-arrow"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Absolutely! Our vehicles are equipped with safety features and our experienced drivers ensure a safe, comfortable journey for passengers of all ages. Child seats are available upon request.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item animate-slide-up delay-7">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <h4><i class="fas fa-question-circle"></i> What is your cancellation policy?</h4>
+                        <i class="fas fa-chevron-down faq-arrow"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Free cancellation up to 24 hours before the trip. Cancellations within 24 hours are subject to a 50% charge. No-shows will be charged the full amount. Weather-related cancellations are fully refundable.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <img src="images/logo.png" alt="Yala Safari Cab Logo" class="footer-logo-img">
+                        <span>Yala Safari Cab</span>
+                    </div>
+                    <p>Your trusted partner for unforgettable safari adventures in Yala National Park.</p>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="booking.html">Booking</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="feedback.html">Feedback</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Services</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Cab Rides</a></li>
+                        <li><a href="#">Safari Jeeps</a></li>
+                        <li><a href="#">Group Vans</a></li>
+                        <li><a href="#">Tour Buses</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <span>+94 77 123 4567</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>info@yalasafaricab.com</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Tissamaharama, Hambantota, Sri Lanka</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 Yala Safari Cab. All rights reserved. | Privacy Policy | Terms of Service</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- AI Chatbot -->
+    <div class="chatbot-toggle">
+        <i class="fas fa-comments"></i>
+        <div class="chat-notification">1</div>
+    </div>
+
+    <div class="chatbot-container">
+        <div class="chatbot-header">
+            <div class="chatbot-avatar">
+                <i class="fas fa-paw"></i>
+            </div>
+            <div class="chatbot-title">
+                <h4>Yala Safari Assistant</h4>
+                <div class="chatbot-status">Online • Ready to help</div>
+            </div>
+            <button class="chatbot-close">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <div class="chatbot-messages">
+            <!-- Messages will be added here dynamically -->
+        </div>
+        
+        <div class="chatbot-suggestions">
+            <button class="suggestion-btn">Safari Packages</button>
+            <button class="suggestion-btn">Best Time to Visit</button>
+            <button class="suggestion-btn">Make Booking</button>
+            <button class="suggestion-btn">Wildlife Info</button>
+        </div>
+        
+        <div class="chatbot-input">
+            <input type="text" placeholder="Type your message...">
+            <button class="chatbot-send">
+                <i class="fas fa-paper-plane"></i>
+            </button>
+        </div>
+    </div>
+
+    <script src="../js/pages.js"></script>
+    <script src="../js/contact.js"></script>
+    <script src="../js/chatbot.js"></script>
+</body>
+</html>

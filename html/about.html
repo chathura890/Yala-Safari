@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Yala Safari Cab</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/pages.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <header class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <img src="../images/logo.png" alt="Yala Safari Cab Logo" class="logo-img">
+            </div>
+            <nav class="nav-menu">
+                <a href="../index.html" class="nav-link"><i class="fas fa-home"></i> Home</a>
+                <a href="about.html" class="nav-link active"><i class="fas fa-info-circle"></i> About</a>
+                <a href="booking.html" class="nav-link"><i class="fas fa-calendar-alt"></i> Booking</a>
+                <a href="contact.html" class="nav-link"><i class="fas fa-envelope"></i> Contact</a>
+                <a href="feedback.html" class="nav-link"><i class="fas fa-star"></i> Feedback</a>
+            </nav>
+            <div class="nav-right">
+                <div class="search-container">
+                    <input type="text" placeholder="Search destinations..." class="search-bar">
+                    <i class="fas fa-search search-icon"></i>
+                </div>
+                <div class="profile-icon">
+                    <i class="fas fa-user"></i>
+                </div>
+            </div>
+            <div class="mobile-menu-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-hero">
+        <div class="page-hero-bg about-bg"></div>
+        <div class="page-hero-content">
+            <div class="container">
+                <h1 class="page-title animate-slide-up">About Yala Safari Cab</h1>
+                <p class="page-subtitle animate-slide-up delay-1">Your trusted partner for unforgettable safari adventures since 2015</p>
+                <div class="breadcrumb animate-slide-up delay-2">
+                    <a href="index.html"><i class="fas fa-home"></i> Home</a>
+                    <span><i class="fas fa-chevron-right"></i></span>
+                    <span>About Us</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Story Section -->
+    <section class="about-story">
+        <div class="container">
+            <div class="story-grid">
+                <div class="story-content animate-slide-left">
+                    <h2><i class="fas fa-tree"></i> Our Story</h2>
+                    <p class="lead">Founded in 2015, Yala Safari Cab began as a small family business with a passion for wildlife and a dream to share the incredible beauty of Yala National Park with visitors from around the world.</p>
+                    
+                    <p>What started with a single jeep and an enthusiastic local guide has grown into Sri Lanka's most trusted safari transportation service. We've had the privilege of taking thousands of visitors on unforgettable journeys through the wilds of Yala, creating memories that last a lifetime.</p>
+                    
+                    <p>Our commitment to excellence, safety, and authentic experiences has made us the preferred choice for wildlife enthusiasts, photographers, families, and adventure seekers alike.</p>
+                    
+                    <div class="story-stats">
+                        <div class="stat-item">
+                            <div class="stat-number">10+</div>
+                            <div class="stat-label">Years Experience</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">5000+</div>
+                            <div class="stat-label">Happy Customers</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">25+</div>
+                            <div class="stat-label">Expert Drivers</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">100%</div>
+                            <div class="stat-label">Satisfaction Rate</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="story-image animate-slide-right">
+                    <img src="https://images.unsplash.com/photo-1516426122078-c23e76319801?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Yala Safari Experience">
+                    <div class="image-overlay">
+                        <div class="play-button" onclick="playVideo()">
+                            <i class="fas fa-play"></i>
+                        </div>
+                        <span class="overlay-text">Watch Our Story</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission & Vision -->
+    <section class="mission-vision">
+        <div class="container">
+            <div class="mv-grid">
+                <div class="mv-card animate-float delay-1">
+                    <div class="mv-icon">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <h3>Our Vision</h3>
+                    <p>To be Sri Lanka's leading eco-friendly safari transportation service, connecting people with nature while preserving the beauty of Yala National Park for future generations.</p>
+                </div>
+                
+                <div class="mv-card animate-float delay-2">
+                    <div class="mv-icon">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <h3>Our Mission</h3>
+                    <p>To provide safe, comfortable, and authentic safari experiences while supporting local communities and wildlife conservation efforts in the Yala region.</p>
+                </div>
+                
+                <div class="mv-card animate-float delay-3">
+                    <div class="mv-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3>Our Values</h3>
+                    <p>Sustainability, authenticity, safety, and respect for wildlife guide everything we do. We believe in responsible tourism that benefits both visitors and local ecosystems.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="team-section">
+        <div class="container">
+            <h2 class="section-title animate-fade-in">Meet Our Team</h2>
+            <p class="section-subtitle animate-fade-in delay-1">Experienced professionals dedicated to making your safari unforgettable</p>
+            
+            <div class="team-grid">
+                <div class="team-member animate-scale-up delay-2">
+                    <div class="member-image">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80" alt="Ravi Perera">
+                        <div class="member-overlay">
+                            <div class="social-links">
+                                <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                                <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                                <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="member-info">
+                        <h4>Ravi Perera</h4>
+                        <span class="member-role">Founder & CEO</span>
+                        <p>Wildlife enthusiast with 15+ years of experience in safari tourism and conservation.</p>
+                    </div>
+                </div>
+
+                <div class="team-member animate-scale-up delay-3">
+                    <div class="member-image">
+                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80" alt="Nuwan Silva">
+                        <div class="member-overlay">
+                            <div class="social-links">
+                                <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                                <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                                <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="member-info">
+                        <h4>Nuwan Silva</h4>
+                        <span class="member-role">Operations Manager</span>
+                        <p>Expert in logistics and customer service, ensuring smooth safari operations daily.</p>
+                    </div>
+                </div>
+
+                <div class="team-member animate-scale-up delay-4">
+                    <div class="member-image">
+                        <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80" alt="Chaminda Rathnayake">
+                        <div class="member-overlay">
+                            <div class="social-links">
+                                <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                                <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                                <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="member-info">
+                        <h4>Chaminda Rathnayake</h4>
+                        <span class="member-role">Senior Safari Guide</span>
+                        <p>Local wildlife expert and photographer with incredible knowledge of Yala's ecosystem.</p>
+                    </div>
+                </div>
+
+                <div class="team-member animate-scale-up delay-5">
+                    <div class="member-image">
+                        <img src="https://images.unsplash.com/photo-1494790108755-2616c13ca45c?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80" alt="Priya Fernando">
+                        <div class="member-overlay">
+                            <div class="social-links">
+                                <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                                <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                                <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="member-info">
+                        <h4>Priya Fernando</h4>
+                        <span class="member-role">Customer Experience Manager</span>
+                        <p>Dedicated to ensuring every guest has an exceptional and memorable safari experience.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="why-choose-us">
+        <div class="container">
+            <h2 class="section-title animate-fade-in">Why Choose Yala Safari Cab</h2>
+            <p class="section-subtitle animate-fade-in delay-1">Experience the difference with our premium safari services</p>
+            
+            <div class="features-grid">
+                <div class="feature-item animate-slide-up delay-2">
+                    <div class="feature-icon">
+                        <i class="fas fa-award"></i>
+                    </div>
+                    <h4>Award-Winning Service</h4>
+                    <p>Recognized as the best safari transportation service in the region with multiple tourism awards.</p>
+                </div>
+
+                <div class="feature-item animate-slide-up delay-3">
+                    <div class="feature-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h4>Eco-Friendly Operations</h4>
+                    <p>Committed to sustainable tourism practices that protect wildlife and preserve natural habitats.</p>
+                </div>
+
+                <div class="feature-item animate-slide-up delay-4">
+                    <div class="feature-icon">
+                        <i class="fas fa-users-cog"></i>
+                    </div>
+                    <h4>Expert Local Guides</h4>
+                    <p>Our experienced guides know every corner of Yala and can spot wildlife others might miss.</p>
+                </div>
+
+                <div class="feature-item animate-slide-up delay-5">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-virus"></i>
+                    </div>
+                    <h4>Safety First</h4>
+                    <p>All vehicles are regularly maintained and equipped with safety gear and communication devices.</p>
+                </div>
+
+                <div class="feature-item animate-slide-up delay-6">
+                    <div class="feature-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h4>24/7 Support</h4>
+                    <p>Round-the-clock customer support to assist you before, during, and after your safari adventure.</p>
+                </div>
+
+                <div class="feature-item animate-slide-up delay-7">
+                    <div class="feature-icon">
+                        <i class="fas fa-gem"></i>
+                    </div>
+                    <h4>Premium Experience</h4>
+                    <p>Luxury vehicles, complimentary refreshments, and personalized service for an unforgettable journey.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certifications -->
+    <section class="certifications">
+        <div class="container">
+            <h2 class="section-title animate-fade-in">Certifications & Partnerships</h2>
+            <div class="cert-grid">
+                <div class="cert-item animate-zoom-in delay-1">
+                    <div class="cert-icon">
+                        <i class="fas fa-certificate"></i>
+                    </div>
+                    <h4>Sri Lanka Tourism Board</h4>
+                    <p>Certified tour operator</p>
+                </div>
+                
+                <div class="cert-item animate-zoom-in delay-2">
+                    <div class="cert-icon">
+                        <i class="fas fa-paw"></i>
+                    </div>
+                    <h4>Wildlife Conservation</h4>
+                    <p>Partner in wildlife protection</p>
+                </div>
+                
+                <div class="cert-item animate-zoom-in delay-3">
+                    <div class="cert-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h4>ISO Certified</h4>
+                    <p>Quality management standards</p>
+                </div>
+                
+                <div class="cert-item animate-zoom-in delay-4">
+                    <div class="cert-icon">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <h4>Local Community</h4>
+                    <p>Supporting local development</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <img src="images/logo.png" alt="Yala Safari Cab Logo" class="footer-logo-img">
+                        <span>Yala Safari Cab</span>
+                    </div>
+                    <p>Your trusted partner for unforgettable safari adventures in Yala National Park.</p>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="booking.html">Booking</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="feedback.html">Feedback</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Services</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Cab Rides</a></li>
+                        <li><a href="#">Safari Jeeps</a></li>
+                        <li><a href="#">Group Vans</a></li>
+                        <li><a href="#">Tour Buses</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <span>+94 77 123 4567</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>info@yalasafaricab.com</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Tissamaharama, Hambantota, Sri Lanka</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 Yala Safari Cab. All rights reserved. | Privacy Policy | Terms of Service</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- AI Chatbot -->
+    <div class="chatbot-toggle">
+        <i class="fas fa-comments"></i>
+        <div class="chat-notification">1</div>
+    </div>
+
+    <div class="chatbot-container">
+        <div class="chatbot-header">
+            <div class="chatbot-avatar">
+                <i class="fas fa-paw"></i>
+            </div>
+            <div class="chatbot-title">
+                <h4>Yala Safari Assistant</h4>
+                <div class="chatbot-status">Online • Ready to help</div>
+            </div>
+            <button class="chatbot-close">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <div class="chatbot-messages">
+            <!-- Messages will be added here dynamically -->
+        </div>
+        
+        <div class="chatbot-suggestions">
+            <button class="suggestion-btn">Safari Packages</button>
+            <button class="suggestion-btn">Best Time to Visit</button>
+            <button class="suggestion-btn">Make Booking</button>
+            <button class="suggestion-btn">Wildlife Info</button>
+        </div>
+        
+        <div class="chatbot-input">
+            <input type="text" placeholder="Type your message...">
+            <button class="chatbot-send">
+                <i class="fas fa-paper-plane"></i>
+            </button>
+        </div>
+    </div>
+
+    <script src="../js/pages.js"></script>
+    <script src="../js/chatbot.js"></script>
+</body>
+</html>

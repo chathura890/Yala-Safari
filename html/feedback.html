@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Feedback - Yala Safari Cab</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/pages.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <header class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <img src="../images/logo.png" alt="Yala Safari Cab Logo" class="logo-img">
+            </div>
+            <nav class="nav-menu">
+                <a href="../index.html" class="nav-link"><i class="fas fa-home"></i> Home</a>
+                <a href="about.html" class="nav-link"><i class="fas fa-info-circle"></i> About</a>
+                <a href="booking.html" class="nav-link"><i class="fas fa-calendar-alt"></i> Booking</a>
+                <a href="contact.html" class="nav-link"><i class="fas fa-envelope"></i> Contact</a>
+                <a href="feedback.html" class="nav-link active"><i class="fas fa-star"></i> Feedback</a>
+            </nav>
+            <div class="nav-right">
+                <div class="search-container">
+                    <input type="text" placeholder="Search destinations..." class="search-bar">
+                    <i class="fas fa-search search-icon"></i>
+                </div>
+                <div class="profile-icon">
+                    <i class="fas fa-user"></i>
+                </div>
+            </div>
+            <div class="mobile-menu-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-hero">
+        <div class="page-hero-bg feedback-bg"></div>
+        <div class="page-hero-content">
+            <div class="container">
+                <h1 class="page-title animate-slide-up">Customer Feedback</h1>
+                <p class="page-subtitle animate-slide-up delay-1">Share your safari experience and read what others are saying</p>
+                <div class="breadcrumb animate-slide-up delay-2">
+                    <a href="index.html"><i class="fas fa-home"></i> Home</a>
+                    <span><i class="fas fa-chevron-right"></i></span>
+                    <span>Feedback</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rating Overview -->
+    <section class="rating-overview">
+        <div class="container">
+            <div class="rating-stats animate-fade-in">
+                <div class="overall-rating">
+                    <div class="rating-number">4.9</div>
+                    <div class="rating-stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="rating-text">Based on 1,247 reviews</div>
+                </div>
+                
+                <div class="rating-breakdown">
+                    <div class="rating-bar">
+                        <span class="rating-label">5 stars</span>
+                        <div class="bar-container">
+                            <div class="bar-fill" style="width: 89%"></div>
+                        </div>
+                        <span class="rating-percent">89%</span>
+                    </div>
+                    <div class="rating-bar">
+                        <span class="rating-label">4 stars</span>
+                        <div class="bar-container">
+                            <div class="bar-fill" style="width: 8%"></div>
+                        </div>
+                        <span class="rating-percent">8%</span>
+                    </div>
+                    <div class="rating-bar">
+                        <span class="rating-label">3 stars</span>
+                        <div class="bar-container">
+                            <div class="bar-fill" style="width: 2%"></div>
+                        </div>
+                        <span class="rating-percent">2%</span>
+                    </div>
+                    <div class="rating-bar">
+                        <span class="rating-label">2 stars</span>
+                        <div class="bar-container">
+                            <div class="bar-fill" style="width: 1%"></div>
+                        </div>
+                        <span class="rating-percent">1%</span>
+                    </div>
+                    <div class="rating-bar">
+                        <span class="rating-label">1 star</span>
+                        <div class="bar-container">
+                            <div class="bar-fill" style="width: 0%"></div>
+                        </div>
+                        <span class="rating-percent">0%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Feedback Form & Reviews -->
+    <section class="feedback-main">
+        <div class="container">
+            <div class="feedback-grid">
+                <!-- Feedback Form -->
+                <div class="feedback-form-container animate-slide-left">
+                    <h2><i class="fas fa-edit"></i> Share Your Experience</h2>
+                    <p>Help us improve by sharing your feedback about our safari services</p>
+                    
+                    <form class="feedback-form" id="feedbackForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="customerName">
+                                    <i class="fas fa-user"></i> Your Name
+                                </label>
+                                <input type="text" id="customerName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="customerEmail">
+                                    <i class="fas fa-envelope"></i> Email Address
+                                </label>
+                                <input type="email" id="customerEmail" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="tripDate">
+                                <i class="fas fa-calendar"></i> Date of Your Safari
+                            </label>
+                            <input type="date" id="tripDate" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="serviceType">
+                                <i class="fas fa-car"></i> Service Used
+                            </label>
+                            <select id="serviceType" required>
+                                <option value="">Select service type</option>
+                                <option value="cab">Cab Ride</option>
+                                <option value="jeep">Safari Jeep</option>
+                                <option value="van">Van Service</option>
+                                <option value="bus">Bus Service</option>
+                            </select>
+                        </div>
+
+                        <!-- Star Rating -->
+                        <div class="form-group">
+                            <label><i class="fas fa-star"></i> Overall Rating</label>
+                            <div class="star-rating">
+                                <input type="radio" id="star5" name="rating" value="5">
+                                <label for="star5" class="star"><i class="fas fa-star"></i></label>
+                                <input type="radio" id="star4" name="rating" value="4">
+                                <label for="star4" class="star"><i class="fas fa-star"></i></label>
+                                <input type="radio" id="star3" name="rating" value="3">
+                                <label for="star3" class="star"><i class="fas fa-star"></i></label>
+                                <input type="radio" id="star2" name="rating" value="2">
+                                <label for="star2" class="star"><i class="fas fa-star"></i></label>
+                                <input type="radio" id="star1" name="rating" value="1">
+                                <label for="star1" class="star"><i class="fas fa-star"></i></label>
+                            </div>
+                        </div>
+
+                        <!-- Individual Rating Categories -->
+                        <div class="rating-categories">
+                            <h4><i class="fas fa-chart-line"></i> Rate Our Services</h4>
+                            
+                            <div class="category-rating">
+                                <label>Driver Performance</label>
+                                <div class="mini-star-rating" data-category="driver">
+                                    <span class="mini-star" data-rating="1"><i class="fas fa-star"></i></span>
+                                    <span class="mini-star" data-rating="2"><i class="fas fa-star"></i></span>
+                                    <span class="mini-star" data-rating="3"><i class="fas fa-star"></i></span>
+                                    <span class="mini-star" data-rating="4"><i class="fas fa-star"></i></span>
+                                    <span class="mini-star" data-rating="5"><i class="fas fa-star"></i></span>
+                                </div>
+                            </div>
+
+                            <div class="category-rating">
+                                <label>Vehicle Condition</label>
+                                <div class="mini-star-rating" data-category="vehicle">
+                                    <span class="mini-star" data-rating="1"><i class="fas fa-star"></i></span>
+                                    <span class="mini-star" data-rating="2"><i class="fas fa-star"></i></span>
+                                    <span class="mini-star" data-rating="3"><i class="fas fa-star"></i></span>
+                                    <span class="mini-star" data-rating="4"><i class="fas fa-star"></i></span>
+                                    <span class="mini-star" data-rating="5"><i class="fas fa-star"></i></span>
+                                </div>
+                            </div>
+
+                            <div class="category-rating">
+                                <label>Customer Service</label>
+                                <div class="mini-star-rating" data-category="service">
+                                    <span class="mini-star" data-rating="1"><i class="fas fa-star"></i></span>
+                                    <span class="mini-star" data-rating="2"><i class="fas fa-star"></i></span>
+                                    <span class="mini-star" data-rating="3"><i class="fas fa-star"></i></span>
+                                    <span class="mini-star" data-rating="4"><i class="fas fa-star"></i></span>
+                                    <span class="mini-star" data-rating="5"><i class="fas fa-star"></i></span>
+                                </div>
+                            </div>
+
+                            <div class="category-rating">
+                                <label>Value for Money</label>
+                                <div class="mini-star-rating" data-category="value">
+                                    <span class="mini-star" data-rating="1"><i class="fas fa-star"></i></span>
+                                    <span class="mini-star" data-rating="2"><i class="fas fa-star"></i></span>
+                                    <span class="mini-star" data-rating="3"><i class="fas fa-star"></i></span>
+                                    <span class="mini-star" data-rating="4"><i class="fas fa-star"></i></span>
+                                    <span class="mini-star" data-rating="5"><i class="fas fa-star"></i></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="reviewTitle">
+                                <i class="fas fa-heading"></i> Review Title
+                            </label>
+                            <input type="text" id="reviewTitle" placeholder="Summarize your experience in a few words" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="reviewText">
+                                <i class="fas fa-comment"></i> Your Review
+                            </label>
+                            <textarea id="reviewText" rows="4" placeholder="Tell us about your safari experience, what you liked, and how we can improve..." required></textarea>
+                        </div>
+
+                        <div class="form-checkbox">
+                            <input type="checkbox" id="recommend" checked>
+                            <label for="recommend">
+                                <i class="fas fa-thumbs-up"></i> I would recommend Yala Safari Cab to others
+                            </label>
+                        </div>
+
+                        <div class="form-checkbox">
+                            <input type="checkbox" id="publicReview" checked>
+                            <label for="publicReview">
+                                <i class="fas fa-globe"></i> I agree to make this review public on your website
+                            </label>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="reset" class="btn-secondary">
+                                <i class="fas fa-undo"></i> Clear Form
+                            </button>
+                            <button type="submit" class="btn-primary">
+                                <i class="fas fa-paper-plane"></i> Submit Review
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Recent Reviews -->
+                <div class="reviews-container animate-slide-right">
+                    <h2><i class="fas fa-comments"></i> Recent Reviews</h2>
+                    <div class="reviews-filter">
+                        <button class="filter-btn active" onclick="filterReviews('all')">All Reviews</button>
+                        <button class="filter-btn" onclick="filterReviews('5')">5 Stars</button>
+                        <button class="filter-btn" onclick="filterReviews('4')">4 Stars</button>
+                        <button class="filter-btn" onclick="filterReviews('recent')">Most Recent</button>
+                    </div>
+
+                    <div class="reviews-list">
+                        <div class="review-item" data-rating="5">
+                            <div class="review-header">
+                                <div class="reviewer-info">
+                                    <div class="reviewer-avatar">
+                                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="John Smith">
+                                    </div>
+                                    <div class="reviewer-details">
+                                        <h4>John Smith</h4>
+                                        <span class="reviewer-location">United Kingdom</span>
+                                        <div class="review-rating">
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="review-date">2 days ago</div>
+                            </div>
+                            <div class="review-content">
+                                <h5>Amazing Safari Experience!</h5>
+                                <p>Absolutely incredible experience with Yala Safari Cab! Our driver Chaminda was extremely knowledgeable about the wildlife and took us to the best spots. We saw leopards, elephants, and countless birds. The jeep was comfortable and well-maintained. Highly recommended!</p>
+                                <div class="review-helpful">
+                                    <span><i class="fas fa-thumbs-up"></i> Helpful (23)</span>
+                                    <span class="verified"><i class="fas fa-check-circle"></i> Verified Trip</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="review-item" data-rating="5">
+                            <div class="review-header">
+                                <div class="reviewer-info">
+                                    <div class="reviewer-avatar">
+                                        <img src="https://images.unsplash.com/photo-1494790108755-2616c13ca45c?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="Sarah Johnson">
+                                    </div>
+                                    <div class="reviewer-details">
+                                        <h4>Sarah Johnson</h4>
+                                        <span class="reviewer-location">Australia</span>
+                                        <div class="review-rating">
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="review-date">1 week ago</div>
+                            </div>
+                            <div class="review-content">
+                                <h5>Perfect Family Trip</h5>
+                                <p>Traveled with my family including elderly parents and young children. The van was spacious and comfortable. The driver was patient and made sure everyone was comfortable. The kids loved the safari and we got amazing photos. Professional service from start to finish.</p>
+                                <div class="review-helpful">
+                                    <span><i class="fas fa-thumbs-up"></i> Helpful (18)</span>
+                                    <span class="verified"><i class="fas fa-check-circle"></i> Verified Trip</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="review-item" data-rating="4">
+                            <div class="review-header">
+                                <div class="reviewer-info">
+                                    <div class="reviewer-avatar">
+                                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="Michael Chen">
+                                    </div>
+                                    <div class="reviewer-details">
+                                        <h4>Michael Chen</h4>
+                                        <span class="reviewer-location">Singapore</span>
+                                        <div class="review-rating">
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="far fa-star"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="review-date">2 weeks ago</div>
+                            </div>
+                            <div class="review-content">
+                                <h5>Good Service, Great Value</h5>
+                                <p>Solid safari experience with professional service. The booking process was smooth and the pickup was on time. Driver was knowledgeable about animals. Only minor issue was that we didn't see as many animals as hoped, but that's nature! Overall good value for money.</p>
+                                <div class="review-helpful">
+                                    <span><i class="fas fa-thumbs-up"></i> Helpful (12)</span>
+                                    <span class="verified"><i class="fas fa-check-circle"></i> Verified Trip</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="review-item" data-rating="5">
+                            <div class="review-header">
+                                <div class="reviewer-info">
+                                    <div class="reviewer-avatar">
+                                        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="Emma Wilson">
+                                    </div>
+                                    <div class="reviewer-details">
+                                        <h4>Emma Wilson</h4>
+                                        <span class="reviewer-location">Canada</span>
+                                        <div class="review-rating">
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="review-date">3 weeks ago</div>
+                            </div>
+                            <div class="review-content">
+                                <h5>Photography Paradise</h5>
+                                <p>As a wildlife photographer, I couldn't have asked for a better safari experience. The guide knew exactly where to position the jeep for the best shots. We spent nearly 20 minutes watching a leopard family! Equipment was well-maintained and the service was impeccable.</p>
+                                <div class="review-helpful">
+                                    <span><i class="fas fa-thumbs-up"></i> Helpful (31)</span>
+                                    <span class="verified"><i class="fas fa-check-circle"></i> Verified Trip</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="load-more-btn">
+                        <i class="fas fa-plus"></i> Load More Reviews
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <img src="images/logo.png" alt="Yala Safari Cab Logo" class="footer-logo-img">
+                        <span>Yala Safari Cab</span>
+                    </div>
+                    <p>Your trusted partner for unforgettable safari adventures in Yala National Park.</p>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="booking.html">Booking</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="feedback.html">Feedback</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Services</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Cab Rides</a></li>
+                        <li><a href="#">Safari Jeeps</a></li>
+                        <li><a href="#">Group Vans</a></li>
+                        <li><a href="#">Tour Buses</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <span>+94 77 123 4567</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>info@yalasafaricab.com</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Tissamaharama, Hambantota, Sri Lanka</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 Yala Safari Cab. All rights reserved. | Privacy Policy | Terms of Service</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- AI Chatbot -->
+    <div class="chatbot-toggle">
+        <i class="fas fa-comments"></i>
+        <div class="chat-notification">1</div>
+    </div>
+
+    <div class="chatbot-container">
+        <div class="chatbot-header">
+            <div class="chatbot-avatar">
+                <i class="fas fa-paw"></i>
+            </div>
+            <div class="chatbot-title">
+                <h4>Yala Safari Assistant</h4>
+                <div class="chatbot-status">Online • Ready to help</div>
+            </div>
+            <button class="chatbot-close">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <div class="chatbot-messages">
+            <!-- Messages will be added here dynamically -->
+        </div>
+        
+        <div class="chatbot-suggestions">
+            <button class="suggestion-btn">Safari Packages</button>
+            <button class="suggestion-btn">Best Time to Visit</button>
+            <button class="suggestion-btn">Make Booking</button>
+            <button class="suggestion-btn">Wildlife Info</button>
+        </div>
+        
+        <div class="chatbot-input">
+            <input type="text" placeholder="Type your message...">
+            <button class="chatbot-send">
+                <i class="fas fa-paper-plane"></i>
+            </button>
+        </div>
+    </div>
+
+    <script src="../js/pages.js"></script>
+    <script src="../js/feedback.js"></script>
+    <script src="../js/chatbot.js"></script>
+</body>
+</html>
