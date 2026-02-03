@@ -1,9 +1,14 @@
 // Booking Page JavaScript Functionality
 
+// Store bookings in localStorage
+let bookings = JSON.parse(localStorage.getItem('yalaBookings')) || [];
+
 document.addEventListener('DOMContentLoaded', function() {
     initializeBookingForm();
     initializePriceCalculator();
     setupFormValidation();
+    loadBookingHistory();
+    displayBookingStats();
 });
 
 // Booking Form Initialization
@@ -182,8 +187,11 @@ function submitBookingForm() {
     const formData = new FormData(document.getElementById('bookingForm'));
     const bookingData = Object.fromEntries(formData.entries());
     
-    // Add calculated price
+    // Add calculated price and booking details
     bookingData.estimatedPrice = calculatePrice();
+    bookingData.bookingId = 'YS-' + Date.now();
+    bookingData.bookingDate = new Date().toISOString();
+    bookingData.status = 'Pending';
     
     // Show loading state
     const submitBtn = document.querySelector('button[type="submit"]');
@@ -193,16 +201,25 @@ function submitBookingForm() {
 
     // Simulate API call
     setTimeout(() => {
+        // Save booking to localStorage
+        bookings.push(bookingData);
+        localStorage.setItem('yalaBookings', JSON.stringify(bookings));
+        
         // Reset button
         submitBtn.innerHTML = originalText;
         submitBtn.disabled = false;
 
-        // Show success message
-        showNotification('Booking request submitted successfully! We will contact you within 2 hours to confirm your booking.', 'success');
+        // Show booking confirmation modal
+        showBookingConfirmation(bookingData);
         
-        // Optional: Reset form
-        // document.getElementById('bookingForm').reset();
-        // updateSummary();
+        // Reset form
+        document.getElementById('bookingForm').reset();
+        document.getElementById('customDestination').style.display = 'none';
+        updateSummary();
+        
+        // Refresh booking history
+        loadBookingHistory();
+        displayBookingStats();
         
         console.log('Booking Data:', bookingData);
     }, 2000);
@@ -285,4 +302,291 @@ function showNotification(message, type = 'info') {
             notification.remove();
         }
     }, 5000);
+}
+
+// Show Booking Confirmation Modal
+function showBookingConfirmation(booking) {
+    const modal = document.createElement('div');
+    modal.className = 'booking-confirmation-modal';
+    modal.innerHTML = `
+        <div class="modal-overlay"></div>
+        <div class="confirmation-content">
+            <div class="confirmation-header">
+                <div class="success-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h2>Booking Confirmed!</h2>
+                <p>Your safari adventure is booked</p>
+            </div>
+            
+            <div class="booking-details-card">
+                <div class="booking-id">
+                    <span>Booking ID:</span>
+                    <strong>${booking.bookingId}</strong>
+                </div>
+                
+                <div class="details-grid">
+                    <div class="detail-item">
+                        <i class="fas fa-user"></i>
+                        <div>
+                            <label>Name</label>
+                            <span>${booking.fullName}</span>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <label>Email</label>
+                            <span>${booking.contactEmail}</span>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <label>Phone</label>
+                            <span>${booking.contactPhone}</span>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <i class="fas fa-car"></i>
+                        <div>
+                            <label>Vehicle</label>
+                            <span>${getVehicleName(booking.vehicleType)}</span>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <label>Destination</label>
+                            <span>${getDestinationName(booking.destination, booking.customDest)}</span>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <i class="fas fa-calendar"></i>
+                        <div>
+                            <label>Pickup Date</label>
+                            <span>${formatDate(booking.pickupDate)}</span>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <label>Pickup Time</label>
+                            <span>${booking.pickupTime}</span>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <i class="fas fa-users"></i>
+                        <div>
+                            <label>Passengers</label>
+                            <span>${booking.passengers} person(s)</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="price-summary">
+                    <span>Estimated Price</span>
+                    <strong>LKR ${booking.estimatedPrice.toLocaleString()}</strong>
+                </div>
+                
+                ${booking.specialRequests ? `
+                <div class="special-requests">
+                    <label><i class="fas fa-comment-dots"></i> Special Requests</label>
+                    <p>${booking.specialRequests}</p>
+                </div>
+                ` : ''}
+            </div>
+            
+            <div class="confirmation-footer">
+                <p><i class="fas fa-info-circle"></i> We will contact you within 2 hours to confirm your booking</p>
+                <div class="action-buttons">
+                    <button class="btn-secondary" onclick="printBooking('${booking.bookingId}')">
+                        <i class="fas fa-print"></i> Print Details
+                    </button>
+                    <button class="btn-primary" onclick="closeConfirmation()">
+                        <i class="fas fa-check"></i> Done
+                    </button>
+                </div>
+            </div>
+        </div>
+    `;
+    
+    document.body.appendChild(modal);
+    setTimeout(() => modal.classList.add('active'), 10);
+}
+
+// Close confirmation modal
+function closeConfirmation() {
+    const modal = document.querySelector('.booking-confirmation-modal');
+    if (modal) {
+        modal.classList.remove('active');
+        setTimeout(() => modal.remove(), 300);
+    }
+}
+
+// Print booking details
+function printBooking(bookingId) {
+    const booking = bookings.find(b => b.bookingId === bookingId);
+    if (!booking) return;
+    
+    const printWindow = window.open('', '', 'height=600,width=800');
+    printWindow.document.write(`
+        <html>
+        <head>
+            <title>Booking Confirmation - ${bookingId}</title>
+            <style>
+                body { font-family: Arial, sans-serif; padding: 20px; }
+                h1 { color: #2E7D32; }
+                .booking-info { margin: 20px 0; }
+                .info-row { margin: 10px 0; padding: 10px; background: #f5f5f5; }
+                .label { font-weight: bold; color: #666; }
+                .price { font-size: 24px; color: #F57C00; font-weight: bold; }
+            </style>
+        </head>
+        <body>
+            <h1>Yala Safari Cab - Booking Confirmation</h1>
+            <div class="booking-info">
+                <div class="info-row"><span class="label">Booking ID:</span> ${booking.bookingId}</div>
+                <div class="info-row"><span class="label">Name:</span> ${booking.fullName}</div>
+                <div class="info-row"><span class="label">Email:</span> ${booking.contactEmail}</div>
+                <div class="info-row"><span class="label">Phone:</span> ${booking.contactPhone}</div>
+                <div class="info-row"><span class="label">Vehicle:</span> ${getVehicleName(booking.vehicleType)}</div>
+                <div class="info-row"><span class="label">Destination:</span> ${getDestinationName(booking.destination, booking.customDest)}</div>
+                <div class="info-row"><span class="label">Date:</span> ${formatDate(booking.pickupDate)}</div>
+                <div class="info-row"><span class="label">Time:</span> ${booking.pickupTime}</div>
+                <div class="info-row"><span class="label">Passengers:</span> ${booking.passengers}</div>
+                <div class="info-row"><span class="label">Price:</span> <span class="price">LKR ${booking.estimatedPrice.toLocaleString()}</span></div>
+            </div>
+        </body>
+        </html>
+    `);
+    printWindow.document.close();
+    printWindow.print();
+}
+
+// Load and display booking history
+function loadBookingHistory() {
+    const historyContainer = document.getElementById('bookingHistory');
+    if (!historyContainer) return;
+    
+    if (bookings.length === 0) {
+        historyContainer.innerHTML = `
+            <div class="no-bookings">
+                <i class="fas fa-calendar-times"></i>
+                <p>No bookings yet</p>
+                <small>Your booking history will appear here</small>
+            </div>
+        `;
+        return;
+    }
+    
+    const sortedBookings = [...bookings].reverse();
+    historyContainer.innerHTML = sortedBookings.map(booking => `
+        <div class="booking-card">
+            <div class="booking-card-header">
+                <div class="booking-id-badge">${booking.bookingId}</div>
+                <span class="status-badge status-${booking.status.toLowerCase()}">${booking.status}</span>
+            </div>
+            <div class="booking-card-body">
+                <div class="booking-info-row">
+                    <i class="fas fa-car"></i>
+                    <span>${getVehicleName(booking.vehicleType)}</span>
+                </div>
+                <div class="booking-info-row">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>${getDestinationName(booking.destination, booking.customDest)}</span>
+                </div>
+                <div class="booking-info-row">
+                    <i class="fas fa-calendar"></i>
+                    <span>${formatDate(booking.pickupDate)} at ${booking.pickupTime}</span>
+                </div>
+                <div class="booking-info-row">
+                    <i class="fas fa-users"></i>
+                    <span>${booking.passengers} passenger(s)</span>
+                </div>
+            </div>
+            <div class="booking-card-footer">
+                <div class="booking-price">LKR ${booking.estimatedPrice.toLocaleString()}</div>
+                <button class="view-details-btn" onclick="viewBookingDetails('${booking.bookingId}')">
+                    <i class="fas fa-eye"></i> View Details
+                </button>
+            </div>
+        </div>
+    `).join('');
+}
+
+// View booking details
+function viewBookingDetails(bookingId) {
+    const booking = bookings.find(b => b.bookingId === bookingId);
+    if (booking) {
+        showBookingConfirmation(booking);
+    }
+}
+
+// Display booking statistics
+function displayBookingStats() {
+    const statsContainer = document.getElementById('bookingStats');
+    if (!statsContainer) return;
+    
+    const totalBookings = bookings.length;
+    const totalSpent = bookings.reduce((sum, b) => sum + (parseFloat(b.estimatedPrice) || 0), 0);
+    const pendingBookings = bookings.filter(b => b.status === 'Pending').length;
+    
+    statsContainer.innerHTML = `
+        <div class="stat-card">
+            <i class="fas fa-calendar-check"></i>
+            <div>
+                <h3>${totalBookings}</h3>
+                <p>Total Bookings</p>
+            </div>
+        </div>
+        <div class="stat-card">
+            <i class="fas fa-money-bill-wave"></i>
+            <div>
+                <h3>LKR ${totalSpent.toLocaleString()}</h3>
+                <p>Total Spent</p>
+            </div>
+        </div>
+        <div class="stat-card">
+            <i class="fas fa-clock"></i>
+            <div>
+                <h3>${pendingBookings}</h3>
+                <p>Pending</p>
+            </div>
+        </div>
+    `;
+}
+
+// Helper functions
+function getVehicleName(type) {
+    const names = {
+        cab: 'Standard Cab',
+        jeep: 'Safari Jeep',
+        van: 'Group Van',
+        bus: 'Tour Bus'
+    };
+    return names[type] || type;
+}
+
+function getDestinationName(dest, customDest) {
+    const names = {
+        'yala-main': 'Yala Main Entrance',
+        'yala-palatupana': 'Yala Palatupana',
+        'kataragama': 'Kataragama Temple',
+        'tissamaharama': 'Tissamaharama Lake',
+        'custom': customDest || 'Custom Location'
+    };
+    return names[dest] || dest;
+}
+
+function formatDate(dateString) {
+    const date = new Date(dateString);
+    return date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
 }
